@@ -1,10 +1,19 @@
 [project]
 name = "wizardwoodpecker"
 version = "0.1.0"
-description = "Add your description here"
+description = "Decode URL parameters from product data"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+
+[project.scripts]
+wizardwoodpecker = "main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+]
 
 [tool.ruff]
 preview = true
@@ -16,3 +25,16 @@ ignore = ["T201", "CPY001"]
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*"]
