@@ -119,7 +119,9 @@ class RecordProcessor:
             output_key = f"{field}_decodedParams"
 
             if not url:
-                logger.warning("Record %s has no %s", record.get("id", "unknown"), field)
+                logger.warning(
+                    "Record %s has no %s", record.get("id", "unknown"), field,
+                )
                 result[output_key] = {}
                 continue
 
